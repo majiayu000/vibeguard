@@ -117,3 +117,24 @@ jobs:
           git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main "+refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
           bash scripts/ci/verify_release_source.sh "$RELEASE_SHA" "$RELEASE_TAG"
           gh release create "$RELEASE_TAG" dist/* --verify-tag --generate-notes
+  crates-io:
+    # Publishes vibeguard-runtime to crates.io with trusted publishing (OIDC, no
+    # token secret). Publish the first version by hand, add this repository and
+    # release.yml as a trusted publisher in the crate's settings on crates.io,
+    # then set the repository variable CRATES_IO_TRUSTED_PUBLISHING to "true".
+    needs: publish
+    if: vars.CRATES_IO_TRUSTED_PUBLISHING == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        id: auth
+      - name: Publish vibeguard-runtime
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish --locked --manifest-path vibeguard-runtime/Cargo.toml

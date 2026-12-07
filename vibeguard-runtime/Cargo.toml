@@ -2,9 +2,14 @@
 name = "vibeguard-runtime"
 version = "2.3.0"
 edition = "2024"
-description = "Native coding-agent hooks and a curated rule library"
+description = "Native coding-agent hooks for Claude Code, Codex and Grok, with installation diagnostics"
 license = "MIT"
 repository = "https://github.com/majiayu000/vibeguard"
+homepage = "https://github.com/majiayu000/vibeguard"
+readme = "../README.md"
+keywords = ["claude-code", "codex", "hooks", "coding-agent", "guardrails"]
+categories = ["command-line-utilities", "development-tools"]
+include = ["/src", "/Cargo.toml", "/Cargo.lock"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

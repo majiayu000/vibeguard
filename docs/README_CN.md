@@ -32,6 +32,17 @@ curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.s
 
 安装前可用 `install codex --dry-run`（或 `claude` / `grok` / `git` / `git-size`）只读预览将改动的文件、注册命令和持久锁文件。它复用安装校验，不创建目录，不获取锁，不证明写入权限或实际防护。安装会保留无关的 hook、用户说明和 `disableAllHooks` 设置；已禁用的 hooks 仍需用户检查后启用。
 
+也可以用 Homebrew（macOS、Linux）或 Cargo 安装同一个程序。crates.io 上的包名是 `vibeguard-runtime`；名为 `vibeguard` 的 crate 是无关项目。
+
+```bash
+brew install majiayu000/tap/vibeguard
+# 或：cargo install vibeguard-runtime --locked
+vibeguard-runtime install claude --dry-run
+vibeguard-runtime install claude
+```
+
+`claude` 可换成 `codex` 或 `grok`。两种方式下 `install` 都会把程序复制到 `~/.vibeguard/bin/vibeguard-runtime` 并注册这份副本；`brew upgrade vibeguard` 或重新 `cargo install` 之后，需要对每个宿主再运行一次 `install` 来更新副本。
+
 从源码构建则在源码目录运行（需要 `cargo`；没有时 `setup.sh` 会停止并提示改用 `install.sh`）：
 
 ```bash
