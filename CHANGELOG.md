@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Publish the runtime to crates.io as `vibeguard-runtime` (the `vibeguard` crate name belongs to an unrelated project) and document `brew install majiayu000/tap/vibeguard` and `cargo install vibeguard-runtime --locked`.
 - Add an opt-in check for Claude: `VIBEGUARD_TEMP_PAGES=deny` refuses a `Write` of an HTML page under a temporary directory, where the system deletes it later.
 
 ## 2.3.0 — 2026-11-04

@@ -76,6 +76,26 @@ The archive contains the executable, this README and LICENSE. `install --dry-run
 
 Use `claude` or `grok` instead of `codex` for those hosts. Uninstall retains the shared executable. Earlier release assets follow their own version's instructions.
 
+## Install with Homebrew or Cargo
+
+On macOS or Linux, Homebrew installs the same release executable:
+
+```bash
+brew install majiayu000/tap/vibeguard
+vibeguard-runtime install claude --dry-run
+vibeguard-runtime install claude
+```
+
+With a Rust toolchain, install from crates.io instead. The crate is `vibeguard-runtime`; the `vibeguard` crate is an unrelated project.
+
+```bash
+cargo install vibeguard-runtime --locked
+vibeguard-runtime install claude --dry-run
+vibeguard-runtime install claude
+```
+
+Replace `claude` with `codex` or `grok`. Either way, `install` copies the executable to `~/.vibeguard/bin/vibeguard-runtime` and registers that copy. After `brew upgrade vibeguard` or a newer `cargo install`, run `install` for each host again to update the copy.
+
 ## Build and install from source
 
 Source builds require Git and the Rust toolchain pinned in `rust-toolchain.toml`. Native installation supports macOS, Linux, and WSL. Native Windows installation supports Claude Code with Git Bash experimentally; native Windows Codex, Grok and Git hook installation remains unsupported. Windows CI tests the portable CLI, JSON protocol and Claude installation.
