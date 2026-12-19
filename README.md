@@ -2,7 +2,7 @@
 
 A Rust CLI for native coding-agent hooks and installation diagnostics.
 
-Upgrading Claude Code from v1? For release v2.3.0, follow [the legacy inventory and cleanup steps](#breaking-v2-changes). Builds from the current source also support `vibeguard-runtime install claude --migrate-v1-hooks --dry-run`. After reviewing the preview, run it without `--dry-run` to back up settings and update recognized hooks. See [installation details](docs/runtime-contract.md#installation).
+Upgrading Claude Code from v1? For versions through v2.3.0, follow [the legacy inventory and cleanup steps](#breaking-v2-changes). Starting with v2.4.0, preview the migration with `vibeguard-runtime install claude --migrate-v1-hooks --dry-run`. After reviewing the preview, run it without `--dry-run` to back up settings and update recognized hooks. See [installation details](docs/runtime-contract.md#installation).
 
 [Website](https://majiayu000.github.io/vibeguard/) · [中文](docs/README_CN.md) · [Runtime contract](docs/runtime-contract.md) · [Contributing](CONTRIBUTING.md)
 
@@ -19,7 +19,7 @@ curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.s
 curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh | bash -s -- claude
 ```
 
-Replace `claude` with `codex` or `grok`. Set `VIBEGUARD_VERSION=v2.3.0` before `bash` to pin a release. To do the same steps by hand:
+Replace `claude` with `codex` or `grok`. Set `VIBEGUARD_VERSION=v2.4.0` before `bash` to pin a release. To do the same steps by hand:
 
 Download the archive for your OS and CPU from [Releases](https://github.com/majiayu000/vibeguard/releases), extract it, and open a terminal in the extracted directory. macOS, Linux and WSL are supported; choose a Linux archive for WSL. No Rust toolchain or source checkout is required for this path. Run:
 
@@ -175,7 +175,7 @@ Upgrading from 2.1: run `install claude` again to add the edit check. Files that
 | Bash results | Records only the latest reported outcome, optional exit code, timestamp, cwd, and tool-use ID. No raw command or output. |
 | Git pre-push | Rejects remote ref deletion and existing tag replacement. Branches require direct commit targets and fast-forward updates; other existing refs require commit ancestry after peeling tags. Missing required objects are an explicit error. See the [runtime contract](docs/runtime-contract.md). |
 | Write/Edit/MultiEdit PreToolUse (Claude Code) | Refuses an edit that would leave a source file above 800 lines and longer than before. Edits whose result cannot be predicted (missing file, unmatched text) are left to the host tool. |
-| Write PreToolUse, opt-in (Claude Code, builds from current source) | With `VIBEGUARD_TEMP_PAGES=deny` in the hook's environment, refuses a `Write` of an `.html` or `.htm` file under a temporary directory. Off by default. Release v2.3.0 does not recognize this setting. Pages written through Bash are not seen. |
+| Write PreToolUse, opt-in (Claude Code, v2.4.0 and later) | With `VIBEGUARD_TEMP_PAGES=deny` in the hook's environment, refuses a `Write` of an `.html` or `.htm` file under a temporary directory. Off by default. Pages written through Bash are not seen. |
 | Bash PostToolUse (Claude Code, Codex) and PostToolUseFailure (Claude Code) | Tells the Agent which source files grew past 800 lines, once per file and line count. It never changes a decision. |
 | Git pre-commit (`install git-size`) | Refuses a commit that leaves a source file above 800 lines and longer than before. See [the 800-line limit](#the-800-line-limit). |
 

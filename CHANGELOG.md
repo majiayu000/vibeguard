@@ -2,8 +2,13 @@
 
 ## Unreleased
 
+## 2.4.0 — 2026-12-19
+
 - Publish the runtime to crates.io as `vibeguard-runtime` (the `vibeguard` crate name belongs to an unrelated project) and document `brew install majiayu000/tap/vibeguard` and `cargo install vibeguard-runtime --locked`.
 - Add an opt-in check for Claude: `VIBEGUARD_TEMP_PAGES=deny` refuses a `Write` of an HTML page under a temporary directory, where the system deletes it later.
+- Preview migration of recognized Claude v1 hooks with `vibeguard-runtime install claude --migrate-v1-hooks --dry-run`. Applying the migration saves a private settings backup and keeps unrelated handlers.
+- Preserve repository-specific pre-push hooks, respect inherited Git hooks paths and keep rename and worktree notices scoped to the right checkout.
+- Fix Grok edits that pass through the Claude edit hook registration.
 
 ## 2.3.0 — 2026-11-04
 

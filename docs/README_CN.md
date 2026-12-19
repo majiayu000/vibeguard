@@ -13,7 +13,7 @@ curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.s
 curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh | bash -s -- claude
 ```
 
-把 `claude` 换成 `codex` 或 `grok` 即可；在 `bash` 前设置 `VIBEGUARD_VERSION=v2.3.0` 可固定版本。也可以手动完成：
+把 `claude` 换成 `codex` 或 `grok` 即可；在 `bash` 前设置 `VIBEGUARD_VERSION=v2.4.0` 可固定版本。也可以手动完成：
 
 从 [Releases](https://github.com/majiayu000/vibeguard/releases) 下载适合系统与 CPU 的 v2 压缩包，解压后在该目录运行，无需源码或 Rust 工具链：
 
@@ -113,7 +113,7 @@ git -C /absolute/path/to/repository config vibeguard.sizeLimit false
 |---|---|
 | Bash 事前检查 | 拒绝有限几类破坏性命令写法，不是完整 shell 解析器或沙箱。 |
 | 编辑前（Claude Code） | `Write`/`Edit`/`MultiEdit` 会让源文件超过 800 行且比现在更长时拒绝；新文件不能超限，已超限的旧文件只能变短或持平。无法预测结果的编辑（文件不存在、原文不匹配）交给宿主工具自己报错。 |
-| Write 前，需手动开启（Claude Code，当前源码构建） | 钩子环境里设 `VIBEGUARD_TEMP_PAGES=deny` 后，拒绝用 `Write` 把 `.html`、`.htm` 文件写进临时目录。默认关闭。发布版 v2.3.0 不识别该设置。通过 Bash 写的页面看不到。 |
+| Write 前，需手动开启（Claude Code，自 v2.4.0 起） | 钩子环境里设 `VIBEGUARD_TEMP_PAGES=deny` 后，拒绝用 `Write` 把 `.html`、`.htm` 文件写进临时目录。默认关闭。通过 Bash 写的页面看不到。 |
 | Bash 执行后（Claude Code、Codex） | 告诉 Agent 哪些源文件涨过了 800 行，同一文件同一行数只提醒一次，不改变任何决定。 |
 | Git pre-commit（`install git-size`） | 提交会让源文件超过 800 行且比原来更长时拒绝。详见[行数上限](#行数上限)。 |
 | Git pre-push | 拒绝远端 ref 删除和已有 tag 替换；分支须直接指向 commit 并满足快进关系，其他已有 ref 解引用 tag 后检查提交祖先关系。不支持的非提交目标明确拒绝，缺失对象单独报错。需单独安装，详见 [runtime contract](runtime-contract.md)。 |

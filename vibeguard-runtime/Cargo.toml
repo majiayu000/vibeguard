@@ -1,6 +1,6 @@
 [package]
 name = "vibeguard-runtime"
-version = "2.3.0"
+version = "2.4.0"
 edition = "2024"
 description = "Native coding-agent hooks for Claude Code, Codex and Grok, with installation diagnostics"
 license = "MIT"

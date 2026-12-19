@@ -1,6 +1,6 @@
 {
   "name": "vibeguard",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Rust-backed native-hook diagnostics.",
   "author": {
     "name": "majiayu000"
