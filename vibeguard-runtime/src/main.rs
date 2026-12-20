@@ -12,10 +12,13 @@ const USAGE: &str = "VibeGuard — native coding-agent hooks
 
 Usage:
   vibeguard-runtime hook <claude|codex|grok|dsh> [--state-dir PATH]
-  vibeguard-runtime install <claude|codex|grok|git|git-size> [--dry-run] [--home PATH] [--repo PATH]
+  vibeguard-runtime install <claude|codex|grok|git> [--dry-run] [--home PATH] [--repo PATH]
+  vibeguard-runtime install git-size [--dry-run] [--home PATH]
   vibeguard-runtime install claude --migrate-v1-hooks [--dry-run] [--home PATH]
-  vibeguard-runtime uninstall <claude|codex|grok|git|git-size> [--home PATH] [--repo PATH]
-  vibeguard-runtime status <claude|codex|grok|git|git-size> [--home PATH] [--repo PATH]
+  vibeguard-runtime uninstall <claude|codex|grok|git> [--home PATH] [--repo PATH]
+  vibeguard-runtime uninstall git-size [--home PATH]
+  vibeguard-runtime status <claude|codex|grok|git> [--home PATH] [--repo PATH]
+  vibeguard-runtime status git-size [--home PATH]
   vibeguard-runtime pre-push
   vibeguard-runtime pre-commit
   vibeguard-runtime --version
@@ -28,6 +31,7 @@ facts and a read-only v1 inventory. It does not certify trust, complete
 coverage, or task verification. Explicit --migrate-v1-hooks backs up Claude
 settings and removes recognized v1 hook invocations; it does not edit crontab.
 Pass --repo to include that repository's root instructions and Git hooks.
+The git-size target applies per home, not per repository.
 ";
 
 fn main() -> ExitCode {

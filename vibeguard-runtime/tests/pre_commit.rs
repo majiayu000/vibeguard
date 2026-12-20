@@ -789,3 +789,21 @@ fn a_linked_worktree_is_guarded_too() {
     let refused = linked.commit().unwrap_err();
     assert!(refused.contains("grew from 900 to 950"), "{refused}");
 }
+
+#[test]
+fn help_lists_git_size_without_a_repository_option() {
+    let output = Command::new(BIN).arg("--help").output().unwrap();
+    assert!(output.status.success());
+    let help = String::from_utf8(output.stdout).unwrap();
+    for action in ["install", "uninstall", "status"] {
+        let prefix = format!("  vibeguard-runtime {action} ");
+        let usages = help
+            .lines()
+            .filter_map(|line| line.strip_prefix(&prefix))
+            .filter(|line| line.contains("git-size"))
+            .collect::<Vec<_>>();
+        assert_eq!(usages.len(), 1, "{action}: {usages:?}");
+        assert!(usages[0].starts_with("git-size "), "{action}: {usages:?}");
+        assert!(!usages[0].contains("--repo"), "{action}: {usages:?}");
+    }
+}
