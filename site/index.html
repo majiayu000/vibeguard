@@ -83,8 +83,8 @@
       <p>One command downloads the latest release for your OS and CPU, verifies
         its checksum, and runs <code>install</code>. Preview first with
         <code>--dry-run</code>:</p>
-      <pre><code>curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh | bash -s -- claude --dry-run
-curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh | bash -s -- claude</code></pre>
+      <pre><code>installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) &amp;&amp; bash -c "$installer" install.sh claude --dry-run
+installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) &amp;&amp; bash -c "$installer" install.sh claude</code></pre>
       <p>Replace <code>claude</code> with <code>codex</code> or <code>grok</code>.
         To add the commit-time line limit for every repository on this machine:</p>
       <pre><code>~/.vibeguard/bin/vibeguard-runtime install git-size</code></pre>
