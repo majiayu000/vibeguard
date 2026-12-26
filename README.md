@@ -15,8 +15,8 @@ DeepSeek Harness users can load the [DSH Bash adapter](plugins/dsh/README.md). I
 One command downloads the latest release for your OS and CPU, verifies it against `SHA256SUMS`, and runs `install`. It needs only `curl`, `tar` and `shasum` or `sha256sum`; no Rust toolchain or Python:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh | bash -s -- claude --dry-run
-curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh | bash -s -- claude
+installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) && bash -c "$installer" install.sh claude --dry-run
+installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) && bash -c "$installer" install.sh claude
 ```
 
 Replace `claude` with `codex` or `grok`. Set `VIBEGUARD_VERSION=v2.4.0` before `bash` to pin a release. To do the same steps by hand:
