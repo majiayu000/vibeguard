@@ -17,9 +17,12 @@ def errors(mode):
             for target in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", text):
                 target = target.strip("<>")
                 parsed = urlsplit(target)
-                if parsed.scheme or not parsed.path:
+                if parsed.scheme or parsed.netloc or not parsed.path:
                     continue
-                if not (path.parent / unquote(parsed.path)).resolve().exists():
+                # In GitHub Markdown a leading slash is relative to the repository.
+                local_path = unquote(parsed.path)
+                base = ROOT if local_path.startswith("/") else path.parent
+                if not (base / local_path.lstrip("/")).resolve().exists():
                     failures.append(f"{path.relative_to(ROOT)}: missing {target}")
         elif "plan" not in path.relative_to(ROOT).parts:
             command_text = text.replace('\\\n', "")
