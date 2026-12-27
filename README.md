@@ -12,24 +12,32 @@ DeepSeek Harness users can load the [DSH Bash adapter](plugins/dsh/README.md). I
 
 ## Install from a release archive
 
-One command downloads the latest release for your OS and CPU, verifies it against `SHA256SUMS`, and runs `install`. It needs only `curl`, `tar` and `shasum` or `sha256sum`; no Rust toolchain or Python:
+The installer downloads the latest release for your OS and CPU and verifies it against `SHA256SUMS`. It needs `curl`, `tar` and `shasum` or `sha256sum`. No Rust toolchain or Python is required.
+
+Preview the changes for Claude Code. For Codex or Grok, replace `claude` with `codex` or `grok` in both commands. To pin a release, put `VIBEGUARD_VERSION=v2.4.0` immediately before `bash`.
 
 ```bash
 installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) && bash -c "$installer" install.sh claude --dry-run
+```
+
+If the changes look right, install for the same host.
+
+```bash
 installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) && bash -c "$installer" install.sh claude
 ```
 
-Replace `claude` with `codex` or `grok`. Set `VIBEGUARD_VERSION=v2.4.0` before `bash` to pin a release. To do the same steps by hand:
+### Manual download
 
-Download the archive for your OS and CPU from [Releases](https://github.com/majiayu000/vibeguard/releases), extract it, and open a terminal in the extracted directory. macOS, Linux and WSL are supported; choose a Linux archive for WSL. No Rust toolchain or source checkout is required for this path. Run:
+On macOS, Linux or WSL, download the archive for your OS and CPU from [Releases](https://github.com/majiayu000/vibeguard/releases). Choose a Linux archive for WSL. Extract it and open a terminal in the extracted directory. Preview for your chosen host (`claude`, `codex` or `grok`).
 
 ```bash
-./vibeguard-runtime install codex --dry-run
-./vibeguard-runtime install codex
-# Or select Claude Code:
+./vibeguard-runtime install claude --dry-run
+```
+
+Apply the changes for that host.
+
+```bash
 ./vibeguard-runtime install claude
-# Or select Grok:
-./vibeguard-runtime install grok
 ```
 
 ### Native Windows (experimental, Claude Code + Git Bash)
@@ -37,11 +45,21 @@ Download the archive for your OS and CPU from [Releases](https://github.com/maji
 Use Windows x64, Git Bash, and Claude Code **2.1.139 or later**. Exec-form
 hooks were introduced in [Claude Code 2.1.139](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21139).
 Download `vibeguard-x86_64-pc-windows-msvc.tar.gz` from Releases, extract it,
-and run in PowerShell:
+and preview the installation in PowerShell.
 
 ```powershell
 .\install.ps1 -DryRun
+```
+
+If the changes look right, install for Claude Code.
+
+```powershell
 .\install.ps1
+```
+
+Check the registration.
+
+```powershell
 & "$env:USERPROFILE/.vibeguard/bin/vibeguard-runtime.exe" status claude
 ```
 
@@ -67,14 +85,23 @@ restart Claude Code, review `/hooks`, run a harmless Bash command, and check
 that the host trusts and dispatches hooks. Use the installed `.exe` with
 `uninstall claude` to remove this integration.
 
-The archive contains the executable, this README and LICENSE. `install --dry-run` validates current inputs and shows planned file changes, hook commands and persistent setup locks without writing files. It preserves unrelated handlers and user guidance; a disabled host remains disabled. Preview does not prove write access or active protection. Installation copies the executable to `~/.vibeguard/bin/vibeguard-runtime`. Restart the selected host and review its native hook trust settings. Check or remove that integration with:
+### Check or remove a host integration
+
+The archive contains the executable, this README and LICENSE. `install --dry-run` validates current inputs and shows planned file changes, hook commands and persistent setup locks without writing files. It preserves unrelated handlers and user guidance. A disabled host remains disabled. Preview does not prove write access or active protection.
+
+On macOS, Linux and WSL, installation copies the executable to `~/.vibeguard/bin/vibeguard-runtime`. Restart the selected host and review its native hook trust settings. Check the status of the host you installed, replacing `claude` with `codex` or `grok` as appropriate.
 
 ```bash
-~/.vibeguard/bin/vibeguard-runtime status codex
-~/.vibeguard/bin/vibeguard-runtime uninstall codex
+~/.vibeguard/bin/vibeguard-runtime status claude
 ```
 
-Use `claude` or `grok` instead of `codex` for those hosts. Uninstall retains the shared executable. Earlier release assets follow their own version's instructions.
+**Uninstall** removes the integration for the named host and keeps the shared executable.
+
+```bash
+~/.vibeguard/bin/vibeguard-runtime uninstall claude
+```
+
+Earlier release assets follow their own version's instructions.
 
 ## Install with Homebrew or Cargo
 
@@ -82,19 +109,27 @@ On macOS or Linux, Homebrew installs the same release executable:
 
 ```bash
 brew install majiayu000/tap/vibeguard
-vibeguard-runtime install claude --dry-run
-vibeguard-runtime install claude
 ```
 
 With a Rust toolchain, install from crates.io instead. The crate is `vibeguard-runtime`; the `vibeguard` crate is an unrelated project.
 
 ```bash
 cargo install vibeguard-runtime --locked
+```
+
+After installing the CLI with either package manager, preview the changes for your host. Replace `claude` with `codex` or `grok` for those hosts.
+
+```bash
 vibeguard-runtime install claude --dry-run
+```
+
+To apply the changes, run the command for the same host without `--dry-run`.
+
+```bash
 vibeguard-runtime install claude
 ```
 
-Replace `claude` with `codex` or `grok`. Either way, `install` copies the executable to `~/.vibeguard/bin/vibeguard-runtime` and registers that copy. After `brew upgrade vibeguard` or a newer `cargo install`, run `install` for each host again to update the copy.
+`install` copies the executable to `~/.vibeguard/bin/vibeguard-runtime` and registers that copy. After `brew upgrade vibeguard` or a newer `cargo install`, run `install` for each host again to update the copy.
 
 ## Build and install from source
 
@@ -104,20 +139,23 @@ Source builds require Git and the Rust toolchain pinned in `rust-toolchain.toml`
 git clone https://github.com/majiayu000/vibeguard.git
 cd vibeguard
 bash setup.sh --help
-bash setup.sh install codex --dry-run
-bash setup.sh install codex
-# Or select Claude Code:
+```
+
+Preview for one host, using `claude`, `codex` or `grok`.
+
+```bash
+bash setup.sh install claude --dry-run
+```
+
+Install for the same host.
+
+```bash
 bash setup.sh install claude
-# Or select Grok:
-bash setup.sh install grok
 ```
 
 `setup.sh` builds the checked-out source and forwards arguments. Without `cargo` it stops and points to `install.sh`, which installs the prebuilt release from the checkout. Without arguments it prints help; it does not install automatically. Install copies the binary to `~/.vibeguard/bin/vibeguard-runtime` and registers the selected integration. Installation removes an existing owned `vibeguard-core` block while preserving surrounding user instructions; it does not create an instruction file. Restart the host and review its native hook trust settings.
 
-```bash
-~/.vibeguard/bin/vibeguard-runtime status codex
-~/.vibeguard/bin/vibeguard-runtime uninstall codex
-```
+[Check or remove the integration](#check-or-remove-a-host-integration) using the same host name.
 
 Keep personal preferences in native host instructions, and project facts in repository instructions. Reuse relevant guidance already in the current context or handoff summary; consult its source again when details are missing, the source has changed, or inspection is requested. A separate contract file need not be read at every follow-up. VibeGuard does not rewrite surrounding user-owned guidance.
 
@@ -135,12 +173,27 @@ A source file (`.rs`, `.py`, `.ts`, `.go`, `.swift` and similar) may not end abo
 | After a Bash call | Files the repository shows as changed | Claude Code, Codex | The Agent is told; nothing is blocked | `install claude`, `install codex` |
 | At commit | Staged content, however it was written | Anything that commits | The commit is refused | `install git-size`, once for the whole machine |
 
-Only the commit hook covers every way of writing a file. Install it once and it applies to every repository on the machine, including ones created later:
+Only the commit hook covers every way of writing a file. It applies to every repository on the machine, including ones created later. Preview the machine-wide changes first.
 
 ```bash
 ~/.vibeguard/bin/vibeguard-runtime install git-size --dry-run
+```
+
+Install the commit hook.
+
+```bash
 ~/.vibeguard/bin/vibeguard-runtime install git-size
+```
+
+Check its status.
+
+```bash
 ~/.vibeguard/bin/vibeguard-runtime status git-size
+```
+
+**Uninstall** removes the commit hook for all repositories on this machine.
+
+```bash
 ~/.vibeguard/bin/vibeguard-runtime uninstall git-size
 ```
 

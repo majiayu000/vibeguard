@@ -6,56 +6,87 @@ VibeGuard 是一个 Rust 命令行程序，做两件事：拒绝有限几类破�
 
 [英文说明](../README.md) · [运行契约](runtime-contract.md)
 
-一条命令即可安装：自动下载适合系统与 CPU 的最新发布包，按 `SHA256SUMS` 校验后执行 `install`。只需要 `curl`、`tar` 和 `shasum`/`sha256sum`，不需要 Rust 工具链或 Python：
+安装器会下载适合系统与 CPU 的最新发布包，按 `SHA256SUMS` 校验。需要 `curl`、`tar` 和 `shasum` 或 `sha256sum`，无需 Rust 工具链或 Python。
+
+先预览 Claude Code 的改动。使用 Codex 或 Grok 时，把两条命令中的 `claude` 都换成 `codex` 或 `grok`。如需固定版本，在 `bash` 前加上 `VIBEGUARD_VERSION=v2.4.0`。
 
 ```bash
 installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) && bash -c "$installer" install.sh claude --dry-run
+```
+
+确认改动后，为同一宿主安装。
+
+```bash
 installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) && bash -c "$installer" install.sh claude
 ```
 
-把 `claude` 换成 `codex` 或 `grok` 即可；在 `bash` 前设置 `VIBEGUARD_VERSION=v2.4.0` 可固定版本。也可以手动完成：
-
-从 [Releases](https://github.com/majiayu000/vibeguard/releases) 下载适合系统与 CPU 的 v2 压缩包，解压后在该目录运行，无需源码或 Rust 工具链：
+也可以从 [Releases](https://github.com/majiayu000/vibeguard/releases) 手动下载适合系统与 CPU 的 v2 压缩包。WSL 使用 Linux 包。解压后，在该目录为选定的宿主（`claude`、`codex` 或 `grok`）预览改动。
 
 ```bash
-./vibeguard-runtime install codex --dry-run
-./vibeguard-runtime install codex
-# 或 Claude Code：
-./vibeguard-runtime install claude
-# 或 Grok：
-./vibeguard-runtime install grok
-~/.vibeguard/bin/vibeguard-runtime status codex
-~/.vibeguard/bin/vibeguard-runtime uninstall codex
+./vibeguard-runtime install claude --dry-run
 ```
 
-压缩包包含可执行文件、英文 README 和 LICENSE。安装将程序复制到 `~/.vibeguard/bin/vibeguard-runtime`；Claude Code 的状态查询和卸载将上面的 `codex` 换为 `claude`。WSL 使用 Linux 包。旧版本资源应使用对应版本的说明。
+确认后，为同一宿主安装。
 
-安装前可用 `install codex --dry-run`（或 `claude` / `grok` / `git` / `git-size`）只读预览将改动的文件、注册命令和持久锁文件。它复用安装校验，不创建目录，不获取锁，不证明写入权限或实际防护。安装会保留无关的 hook、用户说明和 `disableAllHooks` 设置；已禁用的 hooks 仍需用户检查后启用。
+```bash
+./vibeguard-runtime install claude
+```
+
+压缩包包含可执行文件、英文 README 和 LICENSE。安装将程序复制到 `~/.vibeguard/bin/vibeguard-runtime`。旧版本资源应使用对应版本的说明。
+
+`install claude --dry-run`（或 `codex` / `grok` / `git` / `git-size`）可预览将改动的文件、注册命令和持久锁文件。它复用安装校验，不创建目录，不获取锁，不证明写入权限或实际防护。安装会保留无关的 hook、用户说明和 `disableAllHooks` 设置。已禁用的 hooks 仍需用户检查后启用。
 
 也可以用 Homebrew（macOS、Linux）或 Cargo 安装同一个程序。crates.io 上的包名是 `vibeguard-runtime`；名为 `vibeguard` 的 crate 是无关项目。
 
 ```bash
 brew install majiayu000/tap/vibeguard
-# 或：cargo install vibeguard-runtime --locked
+```
+
+若选用 Cargo，改为执行这条命令。
+
+```bash
+cargo install vibeguard-runtime --locked
+```
+
+任选一种方式获取程序后，先预览宿主配置。可将 `claude` 换成 `codex` 或 `grok`。
+
+```bash
 vibeguard-runtime install claude --dry-run
+```
+
+确认后，为同一宿主安装。
+
+```bash
 vibeguard-runtime install claude
 ```
 
-`claude` 可换成 `codex` 或 `grok`。两种方式下 `install` 都会把程序复制到 `~/.vibeguard/bin/vibeguard-runtime` 并注册这份副本；`brew upgrade vibeguard` 或重新 `cargo install` 之后，需要对每个宿主再运行一次 `install` 来更新副本。
+两种方式下 `install` 都会把程序复制到 `~/.vibeguard/bin/vibeguard-runtime` 并注册这份副本。`brew upgrade vibeguard` 或重新 `cargo install` 之后，需要对每个宿主再运行一次 `install` 来更新副本。
 
-从源码构建则在源码目录运行（需要 `cargo`；没有时 `setup.sh` 会停止并提示改用 `install.sh`）：
+从源码构建时，在源码目录为选定的宿主（`claude`、`codex` 或 `grok`）预览改动。如果没有 `cargo`，`setup.sh` 会停止并提示改用 `install.sh`。
 
 ```bash
-bash setup.sh install codex --dry-run
-bash setup.sh install codex
-# 或 Claude Code：
+bash setup.sh install claude --dry-run
+```
+
+确认后，为同一宿主安装。
+
+```bash
 bash setup.sh install claude
-# 或 Grok：
-bash setup.sh install grok
-~/.vibeguard/bin/vibeguard-runtime status codex
 ```
 
 需要仓库指定的 Rust 工具链。原生安装支持 macOS、Linux、WSL。Windows x64 新增实验性 Claude Code + Git Bash 支持，要求 Claude Code 2.1.139 或更新版本；从 Windows 发布包解压后在 PowerShell 运行 `./install.ps1 -DryRun` 预览，再运行 `./install.ps1` 安装。也可单独下载脚本，它会下载最新 Windows 发布包并核对 SHA256SUMS。发布包缺失时会报错，不会退回安装其他平台版本。PowerShell/cmd 命令语法和 Windows 原生 Codex、Grok、Git hook 安装暂不覆盖。Windows 真实 Claude Code 会话的 hook 触发仍待验证，详见 [Windows 安装说明](../README.md#native-windows-experimental-claude-code--git-bash)。安装注册所选宿主的 hooks，并移除已有的 `vibeguard-core` 受管说明块，保留周围用户内容；不会创建说明文件。重启宿主并检查 hook 信任设置。
+
+在 macOS、Linux 或 WSL 上**检查状态**时，按实际安装的宿主使用 `claude`、`codex` 或 `grok`。
+
+```bash
+~/.vibeguard/bin/vibeguard-runtime status claude
+```
+
+如需**卸载**，使用与安装时相同的宿主名。此操作移除该宿主的集成，保留共享的可执行文件。
+
+```bash
+~/.vibeguard/bin/vibeguard-runtime uninstall claude
+```
 
 安装不再向全局说明注入通用原则或规则查询指令。
 
@@ -71,12 +102,27 @@ Grok 安装在 `$GROK_HOME`（默认 `~/.grok`）写入 `hooks/vibeguard.json`�
 | Bash 执行后 | 仓库里显示有改动的文件 | Claude Code、Codex | 提醒 Agent，不拦截 | `install claude`、`install codex` |
 | 提交时 | 暂存的内容，不管怎么写进去的 | 所有会提交的工具 | 拒绝这次提交 | `install git-size`，整台机器装一次 |
 
-只有提交时这一层能覆盖所有写法。装一次，这台机器上的所有仓库都生效，包括以后新建的：
+只有提交时这一层能覆盖所有写法。它会影响这台机器上的所有仓库，包括以后新建的仓库。先预览改动。
 
 ```bash
 ~/.vibeguard/bin/vibeguard-runtime install git-size --dry-run
+```
+
+安装提交钩子。
+
+```bash
 ~/.vibeguard/bin/vibeguard-runtime install git-size
+```
+
+检查提交钩子的状态。
+
+```bash
 ~/.vibeguard/bin/vibeguard-runtime status git-size
+```
+
+**卸载提交钩子**会对所有仓库生效。
+
+```bash
 ~/.vibeguard/bin/vibeguard-runtime uninstall git-size
 ```
 

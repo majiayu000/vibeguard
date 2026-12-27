@@ -80,32 +80,30 @@
     </section>
     <section id="install">
       <h2>Install</h2>
-      <p>One command downloads the latest release for your OS and CPU, verifies
-        its checksum, and runs <code>install</code>. Preview first with
-        <code>--dry-run</code>:</p>
-      <pre><code>installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) &amp;&amp; bash -c "$installer" install.sh claude --dry-run
-installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) &amp;&amp; bash -c "$installer" install.sh claude</code></pre>
-      <p>Replace <code>claude</code> with <code>codex</code> or <code>grok</code>.
-        To add the commit-time line limit for every repository on this machine:</p>
-      <pre><code>~/.vibeguard/bin/vibeguard-runtime install git-size</code></pre>
+      <p>The installer downloads the latest release for your OS and CPU and
+        verifies its checksum. Preview the changes for Claude Code. For Codex
+        or Grok, replace <code>claude</code> with <code>codex</code> or
+        <code>grok</code> in each command.</p>
+      <pre><code>installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) &amp;&amp; bash -c "$installer" install.sh claude --dry-run</code></pre>
+      <p>If the changes look right, install for the same host.</p>
+      <pre><code>installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) &amp;&amp; bash -c "$installer" install.sh claude</code></pre>
       <p>Or download your OS and CPU archive from
         <a href="https://github.com/majiayu000/vibeguard/releases">GitHub Releases</a>,
         extract it, and open a terminal in that directory. macOS, Linux, and WSL
         are supported; choose a Linux archive for WSL. This path does not require
         a Rust toolchain.</p>
-      <pre><code>./vibeguard-runtime install codex
-# Or select Claude Code:
-./vibeguard-runtime install claude
-# Or select Grok:
-./vibeguard-runtime install grok</code></pre>
-      <p>Restart the selected host and review its native hook trust settings.</p>
-      <pre><code>~/.vibeguard/bin/vibeguard-runtime status codex</code></pre>
-      <p>Use <code>claude</code> or <code>grok</code> instead of <code>codex</code>
-        for those hosts. Native Windows installation is experimental and covers
+      <pre><code>./vibeguard-runtime install claude</code></pre>
+      <p>Restart the selected host, review its native hook trust settings,
+        then check the status for the same host.</p>
+      <pre><code>~/.vibeguard/bin/vibeguard-runtime status claude</code></pre>
+      <p>To <a href="https://github.com/majiayu000/vibeguard#check-or-remove-a-host-integration">uninstall the integration</a>,
+        use the same host name.</p>
+      <p>Optionally add the commit-time line limit for every repository on this machine.</p>
+      <pre><code>~/.vibeguard/bin/vibeguard-runtime install git-size</code></pre>
+      <p>Native Windows installation is experimental and covers
         Claude Code with Git Bash; see the
         <a href="https://github.com/majiayu000/vibeguard#native-windows-experimental-claude-code--git-bash">Windows instructions</a>.</p>
-      <p>For source builds, optional Git push protection, v1 upgrade instructions, or
-        uninstall, follow the
+      <p>For source builds, optional Git push protection or v1 upgrade instructions, follow the
         <a href="https://github.com/majiayu000/vibeguard#readme">current README</a>.
         V2 removes the rule library, the earlier static scanners, learning metrics, workflow
         routing, and Stop/test-keyword gates.</p>
@@ -117,8 +115,8 @@ installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/ma
         Use that repository's releases and documentation when choosing an archive
         or checking a command.</p>
       <h3 id="status">Hooks are installed. Why is protection still uncertain?</h3>
-      <pre><code>~/.vibeguard/bin/vibeguard-runtime status codex</code></pre>
-      <p>Use <code>status claude</code> or <code>status grok</code> for those hosts. An incomplete result points
+      <pre><code>~/.vibeguard/bin/vibeguard-runtime status claude</code></pre>
+      <p>Use <code>status codex</code> or <code>status grok</code> for those hosts. An incomplete result points
         to registration, executable mode bits, or local hook settings. Prompt
         text is not an installation-health requirement. Check the reported paths and the
         <a href="https://github.com/majiayu000/vibeguard/blob/main/docs/runtime-contract.md#status-and-platforms">status contract</a>.
