@@ -61,9 +61,9 @@
         <li><strong>800-line limit, after a Bash call (Claude Code, Codex):</strong>
           tells the Agent which source files grew past the limit. Nothing is
           blocked.</li>
-        <li><strong>800-line limit, at commit (optional, once per machine):</strong>
-          <code>install git-size</code> refuses the growth in every repository,
-          however the file was written, from any tool.</li>
+        <li><strong>800-line limit, at commit (optional):</strong>
+          <code>install git-size</code> blocks this growth in repositories
+          using the shared Git hooks path, regardless of which tool wrote the file.</li>
         <li><strong>Optional Git pre-push hook:</strong> checks commit ancestry,
           rejects remote ref deletion and replacement of existing tags, and
           requires fast-forward branch updates.</li>
@@ -80,32 +80,33 @@
     </section>
     <section id="install">
       <h2>Install</h2>
-      <p>One command downloads the latest release for your OS and CPU, verifies
-        its checksum, and runs <code>install</code>. Preview first with
-        <code>--dry-run</code>:</p>
-      <pre><code>installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) &amp;&amp; bash -c "$installer" install.sh claude --dry-run
-installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) &amp;&amp; bash -c "$installer" install.sh claude</code></pre>
-      <p>Replace <code>claude</code> with <code>codex</code> or <code>grok</code>.
-        To add the commit-time line limit for every repository on this machine:</p>
-      <pre><code>~/.vibeguard/bin/vibeguard-runtime install git-size</code></pre>
+      <p>The installer downloads the latest release for your OS and CPU and
+        verifies its checksum. Preview the changes for Claude Code. For Codex
+        or Grok, replace <code>claude</code> with <code>codex</code> or
+        <code>grok</code> in each command.</p>
+      <pre><code>installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) &amp;&amp; bash -c "$installer" install.sh claude --dry-run</code></pre>
+      <p><strong>Codex users:</strong> Installation sets <code>hooks = true</code>
+        under <code>[features]</code> in your Codex <code>config.toml</code>,
+        even if hooks were off. This shared setting stays enabled after uninstall.</p>
+      <p>If the changes look right, install for the same host.</p>
+      <pre><code>installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) &amp;&amp; bash -c "$installer" install.sh claude</code></pre>
       <p>Or download your OS and CPU archive from
         <a href="https://github.com/majiayu000/vibeguard/releases">GitHub Releases</a>,
         extract it, and open a terminal in that directory. macOS, Linux, and WSL
         are supported; choose a Linux archive for WSL. This path does not require
         a Rust toolchain.</p>
-      <pre><code>./vibeguard-runtime install codex
-# Or select Claude Code:
-./vibeguard-runtime install claude
-# Or select Grok:
-./vibeguard-runtime install grok</code></pre>
-      <p>Restart the selected host and review its native hook trust settings.</p>
-      <pre><code>~/.vibeguard/bin/vibeguard-runtime status codex</code></pre>
-      <p>Use <code>claude</code> or <code>grok</code> instead of <code>codex</code>
-        for those hosts. Native Windows installation is experimental and covers
+      <pre><code>./vibeguard-runtime install claude</code></pre>
+      <p>Restart the selected host, review its native hook trust settings,
+        then check the status for the same host.</p>
+      <pre><code>~/.vibeguard/bin/vibeguard-runtime status claude</code></pre>
+      <p>To <a href="https://github.com/majiayu000/vibeguard#check-or-remove-a-host-integration">uninstall the integration</a>,
+        use the same host name.</p>
+      <p>Optionally add the commit-time line limit for repositories using the shared Git hooks path.</p>
+      <pre><code>~/.vibeguard/bin/vibeguard-runtime install git-size</code></pre>
+      <p>Native Windows installation is experimental and covers
         Claude Code with Git Bash; see the
         <a href="https://github.com/majiayu000/vibeguard#native-windows-experimental-claude-code--git-bash">Windows instructions</a>.</p>
-      <p>For source builds, optional Git push protection, v1 upgrade instructions, or
-        uninstall, follow the
+      <p>For source builds, optional Git push protection or v1 upgrade instructions, follow the
         <a href="https://github.com/majiayu000/vibeguard#readme">current README</a>.
         V2 removes the rule library, the earlier static scanners, learning metrics, workflow
         routing, and Stop/test-keyword gates.</p>
@@ -117,8 +118,8 @@ installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/ma
         Use that repository's releases and documentation when choosing an archive
         or checking a command.</p>
       <h3 id="status">Hooks are installed. Why is protection still uncertain?</h3>
-      <pre><code>~/.vibeguard/bin/vibeguard-runtime status codex</code></pre>
-      <p>Use <code>status claude</code> or <code>status grok</code> for those hosts. An incomplete result points
+      <pre><code>~/.vibeguard/bin/vibeguard-runtime status claude</code></pre>
+      <p>Use <code>status codex</code> or <code>status grok</code> for those hosts. An incomplete result points
         to registration, executable mode bits, or local hook settings. Prompt
         text is not an installation-health requirement. Check the reported paths and the
         <a href="https://github.com/majiayu000/vibeguard/blob/main/docs/runtime-contract.md#status-and-platforms">status contract</a>.
@@ -135,8 +136,8 @@ installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/ma
       <h3 id="line-limit">Why did a file still grow past 800 lines?</h3>
       <p>The edit check only sees Claude Code's Write, Edit and MultiEdit. A script
         run from the shell goes around it, and gets a notice after the fact instead.
-        Only the commit hook stops every way of writing a file, and it is installed
-        separately, once per machine; <code>--no-verify</code> skips it, and rebases and
+        Install the commit hook separately to check staged content. A repository
+        can override <code>core.hooksPath</code>. <code>--no-verify</code> skips the check, and rebases and
         fast-forward merges don't run it. See
         <a href="https://github.com/majiayu000/vibeguard#the-800-line-limit">the 800-line limit</a>.</p>
       <h3 id="versions">Why do older instructions mention different commands?</h3>
