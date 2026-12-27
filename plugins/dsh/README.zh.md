@@ -11,7 +11,7 @@
 
 DSH ToolRuntime 自行请求 ApprovalService 审批并记录 `approval/asked`、`approval/decided`。单次批准允许一次执行；拒绝、取消、审批渠道不可用、缺审批服务或缺 Agent 都拒绝执行。下游其他策略拒绝仍保留，运行时错误不能通过批准绕过。
 
-当前 VibeGuard v2 没有会话开始、Stop、Read、Edit、Write 策略，因此适配不注册这些事件。它不从命令名推断验证完成、不判断任务完成，也不自行执行提议命令。Bash 识别范围见[运行时契约](../../docs/runtime-contract.md)。
+当前 VibeGuard v2 没有会话开始、Stop、Read、Edit、Write 策略，因此适配不注册这些事件。它不从命令名推断验证完成、不判断任务完成，也不自行执行提议命令。Bash 识别范围见[运行时契约](https://github.com/majiayu000/vibeguard/blob/v2.0.2/docs/runtime-contract.md)。
 
 ## 环境与本地安装
 
