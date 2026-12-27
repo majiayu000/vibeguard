@@ -14,6 +14,8 @@ VibeGuard 是一个 Rust 命令行程序，做两件事：拒绝有限几类破�
 installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) && bash -c "$installer" install.sh claude --dry-run
 ```
 
+**使用 Codex 时请注意**，即使之前关闭了 hooks，安装也会在 Codex 的 `config.toml` 中将 `[features]` 下的 `hooks` 设为 `true`。其他 hooks 共用这个开关，卸载 VibeGuard 后它仍保持开启。
+
 确认改动后，为同一宿主安装。
 
 ```bash
@@ -34,7 +36,7 @@ installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/ma
 
 压缩包包含可执行文件、英文 README 和 LICENSE。安装将程序复制到 `~/.vibeguard/bin/vibeguard-runtime`。旧版本资源应使用对应版本的说明。
 
-`install claude --dry-run`（或 `codex` / `grok` / `git` / `git-size`）可预览将改动的文件、注册命令和持久锁文件。它复用安装校验，不创建目录，不获取锁，不证明写入权限或实际防护。安装会保留无关的 hook、用户说明和 `disableAllHooks` 设置。已禁用的 hooks 仍需用户检查后启用。
+`install claude --dry-run`（或 `codex` / `grok` / `git` / `git-size`）可预览将改动的文件、注册命令和持久锁文件。它复用安装校验，不创建目录，不获取锁，不证明写入权限或实际防护。安装会保留无关的 hook、用户说明和 `disableAllHooks` 设置。如果 `disableAllHooks` 为 `true`，请先检查这个设置，确认 hooks 能生效。
 
 也可以用 Homebrew（macOS、Linux）或 Cargo 安装同一个程序。crates.io 上的包名是 `vibeguard-runtime`；名为 `vibeguard` 的 crate 是无关项目。
 
@@ -100,9 +102,9 @@ Grok 安装在 `$GROK_HOME`（默认 `~/.grok`）写入 `hooks/vibeguard.json`�
 |---|---|---|---|---|
 | 编辑前 | `Write`、`Edit`、`MultiEdit` | Claude Code | 拒绝这次编辑 | `install claude` |
 | Bash 执行后 | 仓库里显示有改动的文件 | Claude Code、Codex | 提醒 Agent，不拦截 | `install claude`、`install codex` |
-| 提交时 | 暂存的内容，不管怎么写进去的 | 所有会提交的工具 | 拒绝这次提交 | `install git-size`，整台机器装一次 |
+| 提交时 | 暂存的内容，不管怎么写进去的 | 所有会提交的工具 | 拒绝这次提交 | `install git-size`，每个共享 Git 钩子目录装一次 |
 
-只有提交时这一层能覆盖所有写法。它会影响这台机器上的所有仓库，包括以后新建的仓库。先预览改动。
+无论用什么方式写入文件，提交钩子都会检查暂存内容。它覆盖使用该共享 Git 钩子目录的现有和新建仓库。单个仓库可以另设 `core.hooksPath`。先预览改动。
 
 ```bash
 ~/.vibeguard/bin/vibeguard-runtime install git-size --dry-run
@@ -120,7 +122,7 @@ Grok 安装在 `$GROK_HOME`（默认 `~/.grok`）写入 `hooks/vibeguard.json`�
 ~/.vibeguard/bin/vibeguard-runtime status git-size
 ```
 
-**卸载提交钩子**会对所有仓库生效。
+**卸载提交钩子**会移除使用该共享钩子目录的所有仓库中的 VibeGuard 提交检查。
 
 ```bash
 ~/.vibeguard/bin/vibeguard-runtime uninstall git-size

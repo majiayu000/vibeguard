@@ -20,6 +20,8 @@ Preview the changes for Claude Code. For Codex or Grok, replace `claude` with `c
 installer=$(curl -fsSL https://raw.githubusercontent.com/majiayu000/vibeguard/main/install.sh) && bash -c "$installer" install.sh claude --dry-run
 ```
 
+**Codex users:** Installing VibeGuard sets `hooks = true` under `[features]` in your Codex `config.toml`, even if hooks were off. This setting is shared with other hooks and stays enabled after uninstall.
+
 If the changes look right, install for the same host.
 
 ```bash
@@ -87,7 +89,7 @@ that the host trusts and dispatches hooks. Use the installed `.exe` with
 
 ### Check or remove a host integration
 
-The archive contains the executable, this README and LICENSE. `install --dry-run` validates current inputs and shows planned file changes, hook commands and persistent setup locks without writing files. It preserves unrelated handlers and user guidance. A disabled host remains disabled. Preview does not prove write access or active protection.
+The archive contains the executable, this README and LICENSE. `install --dry-run` validates current inputs and shows planned file changes, hook commands and persistent setup locks without changing your configuration. Preview does not prove write access or active protection. Installation preserves unrelated handlers, user guidance and the `disableAllHooks` flag. If that flag is set to `true`, review it before relying on the hooks.
 
 On macOS, Linux and WSL, installation copies the executable to `~/.vibeguard/bin/vibeguard-runtime`. Restart the selected host and review its native hook trust settings. Check the status of the host you installed, replacing `claude` with `codex` or `grok` as appropriate.
 
@@ -136,9 +138,9 @@ vibeguard-runtime install claude
 Source builds require Git and the Rust toolchain pinned in `rust-toolchain.toml`. Native installation supports macOS, Linux, and WSL. Native Windows installation supports Claude Code with Git Bash experimentally; native Windows Codex, Grok and Git hook installation remains unsupported. Windows CI tests the portable CLI, JSON protocol and Claude installation.
 
 ```bash
-git clone https://github.com/majiayu000/vibeguard.git
-cd vibeguard
-bash setup.sh --help
+git clone https://github.com/majiayu000/vibeguard.git &&
+  cd vibeguard &&
+  bash setup.sh --help
 ```
 
 Preview for one host, using `claude`, `codex` or `grok`.
@@ -171,9 +173,9 @@ A source file (`.rs`, `.py`, `.ts`, `.go`, `.swift` and similar) may not end abo
 |---|---|---|---|---|
 | Before an edit | `Write`, `Edit`, `MultiEdit` | Claude Code | The edit is refused | `install claude` |
 | After a Bash call | Files the repository shows as changed | Claude Code, Codex | The Agent is told; nothing is blocked | `install claude`, `install codex` |
-| At commit | Staged content, however it was written | Anything that commits | The commit is refused | `install git-size`, once for the whole machine |
+| At commit | Staged content, however it was written | Anything that commits | The commit is refused | `install git-size`, once per shared Git hooks path |
 
-Only the commit hook covers every way of writing a file. It applies to every repository on the machine, including ones created later. Preview the machine-wide changes first.
+The commit hook checks staged content regardless of how it was written. It covers current and future repositories that use the shared Git hooks path. A repository can override `core.hooksPath`. Preview the changes first.
 
 ```bash
 ~/.vibeguard/bin/vibeguard-runtime install git-size --dry-run
@@ -191,7 +193,7 @@ Check its status.
 ~/.vibeguard/bin/vibeguard-runtime status git-size
 ```
 
-**Uninstall** removes the commit hook for all repositories on this machine.
+**Uninstall** removes the VibeGuard check for every repository using that shared hooks path.
 
 ```bash
 ~/.vibeguard/bin/vibeguard-runtime uninstall git-size
