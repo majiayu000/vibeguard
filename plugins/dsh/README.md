@@ -27,7 +27,7 @@ cd plugins/dsh
 npm ci
 npm run check
 npm test
-npm pack --pack-destination dist
+npm run pack:local
 
 dsh plugin --profile demo add ./dist/vibeguard-ai-dsh-0.1.0.tgz
 dsh --profile demo --dump-config

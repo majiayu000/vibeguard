@@ -64,5 +64,13 @@ jobs:
         with:
           node-version: '24'
       - run: cargo build --locked --manifest-path vibeguard-runtime/Cargo.toml
-      - run: npm ci && npm run check && npm test && npm pack
+      - run: npm ci && npm run check && npm test
         working-directory: plugins/dsh
+      - name: Pack the local adapter used in the installation guides
+        working-directory: plugins/dsh
+        run: |
+          npm run pack:local
+          for guide in README.md README.zh.md; do
+            archive=$(sed -n 's/^dsh plugin --profile demo add //p' "$guide")
+            test -s "$archive" || { echo "Missing documented archive for $guide: $archive" >&2; exit 1; }
+          done

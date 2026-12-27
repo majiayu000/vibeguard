@@ -22,6 +22,7 @@
     "build": "tsc -p tsconfig.json",
     "check": "tsc -p tsconfig.json --noEmit && tsc --noEmit --module NodeNext --moduleResolution NodeNext --target ES2024 --strict --skipLibCheck tests/native.spec.ts",
     "test": "vitest run",
+    "pack:local": "node -e \"require('node:fs').mkdirSync('dist', { recursive: true })\" && npm pack --pack-destination dist",
     "prepack": "npm run build",
     "prepare": "npm run build"
   },
