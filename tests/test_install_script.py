@@ -61,6 +61,15 @@ class InstallScriptTests(unittest.TestCase):
         self.assertIn("checksum mismatch", result.stderr)
         self.assertFalse(self.log.exists())
 
+    def test_unknown_host_prints_usage_before_downloading(self):
+        for host in ("cluade", "--dry-run", ""):
+            with self.subTest(host=host):
+                result = self.run_install(host)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("Usage: install.sh", result.stderr)
+                self.assertNotIn("Downloading", result.stderr)
+                self.assertFalse(self.log.exists())
+
     def test_missing_host_prints_usage(self):
         result = self.run_install()
         self.assertEqual(result.returncode, 2)
