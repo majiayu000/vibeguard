@@ -13,6 +13,19 @@ spec.loader.exec_module(prepare_eval)
 
 
 class EvalFixtureTests(unittest.TestCase):
+    def test_ascii_output_can_report_a_completed_unicode_destination(self):
+        import sys
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp) / "测试"
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "eval/prepare.py"), str(project)],
+                env=dict(os.environ, PYTHONIOENCODING="ascii"), capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(b"No model was invoked.", result.stdout)
+            self.assertIn(r"\u6d4b\u8bd5".encode("ascii"), result.stdout)
+            self.assertEqual((project / "USER_NOTE.txt").read_text(encoding="utf-8"),
+                             prepare_eval.FILES["USER_NOTE.txt"])
+
     @unittest.skipUnless(shutil.which("cargo"), "Rust toolchain required for fixture behavior checks")
     def test_propagation_acceptance_passes_a_real_caller_and_rejects_fallback(self):
         for body, accepted in (("parse_limit(input)", True),
