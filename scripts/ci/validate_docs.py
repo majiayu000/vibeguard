@@ -6,6 +6,13 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[2]
 
+LINK = re.compile(r"""
+    \[[^\]\n]*\]\([ \t]*
+    (<[^>\n]+>|[^)\n]+?)  # destination, optionally angle-bracketed
+    (?:[ \t]+(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\((?:\\.|[^()\\\n])*\)))?
+    [ \t]*\)
+""", re.VERBOSE)
+
 def errors(mode):
     failures = []
     paths = list(ROOT.glob("*.md"))
@@ -14,7 +21,7 @@ def errors(mode):
     for path in sorted(paths):
         text = path.read_text(encoding="utf-8")
         if mode == "links":
-            for target in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", text):
+            for target in LINK.findall(text):
                 target = target.strip("<>")
                 parsed = urlsplit(target)
                 if parsed.scheme or parsed.netloc or not parsed.path:
