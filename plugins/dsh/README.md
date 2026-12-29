@@ -11,7 +11,7 @@
 
 DSH ToolRuntime requests approval through its own ApprovalService. Allowed-once dispatches once; rejection, cancellation, unavailable approval, missing service, and agent-less calls deny dispatch. Other downstream policy denials remain denials. Runtime errors cannot be approved away.
 
-This adapter does not register session-start, Stop, Read, Edit or Write hooks: current VibeGuard v2 has no policy for those events. It does not infer verification from command names, inspect task completion, or execute proposed commands itself. Its limited Bash recognizer is documented in the [runtime contract](../../docs/runtime-contract.md).
+This adapter does not register session-start, Stop, Read, Edit or Write hooks: current VibeGuard v2 has no policy for those events. It does not infer verification from command names, inspect task completion, or execute proposed commands itself. Its limited Bash recognizer is documented in the [runtime contract](https://github.com/majiayu000/vibeguard/blob/v2.0.2/docs/runtime-contract.md).
 
 ## Requirements and local installation
 
