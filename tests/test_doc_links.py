@@ -24,6 +24,10 @@ class DocLinkTests(unittest.TestCase):
             guide.write_text(
                 "[root](/Root%20Guide.md#overview)\n"
                 "[sibling](sibling.md)\n"
+                '[quoted](sibling.md "Read the guide (v2)")\n'
+                "[single](sibling.md 'Local guide')\n"
+                "[paren](sibling.md (Local guide))\n"
+                '[angled](</Root Guide.md> "Root guide")\n'
                 "[web](//example.invalid/other/page)\n", encoding="utf-8")
 
             def check():
@@ -37,3 +41,4 @@ class DocLinkTests(unittest.TestCase):
             result = check()
             self.assertEqual(result.returncode, 1, result.stdout)
             self.assertIn("missing /Root%20Guide.md#overview", result.stderr)
+            self.assertIn("docs/guide.md: missing /Root Guide.md", result.stderr.splitlines())
