@@ -56,6 +56,7 @@ body:
         - Linux (Fedora/RHEL)
         - Linux (Arch)
         - Linux (Other)
+        - Windows (native, Git Bash)
         - Windows (WSL2)
         - Other
     validations:
