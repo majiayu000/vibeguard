@@ -68,7 +68,12 @@ def main():
         prepare(args.destination, args.task)
     except (OSError, UnicodeError, ValueError) as error:
         parser.exit(1, f"fixture creation failed: {error}\n")
-    print(f"Created {args.destination}; run cargo test there. No model was invoked.")
+    guidance = "run cargo test there. No model was invoked."
+    try:
+        print(f"Created {args.destination}; {guidance}")
+    except UnicodeEncodeError:
+        # A narrow output encoding must not make a completed fixture look failed.
+        print(f"Created {ascii(str(args.destination))}; {guidance}")
 
 if __name__ == "__main__":
     main()
